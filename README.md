@@ -10,7 +10,7 @@ You write the measurements in one file. Blender builds the rooms and works out t
 
 **Guide: [English](docs/guide.en.md) · [Italiano](docs/guide.it.md)**
 
-> **Prefer that I set it up for you?** The code is free. If you want, I install it on your computer and we build the first tour together, from your own floor plan. This part is paid. [Write to me on LinkedIn](https://www.linkedin.com/in/giorgiognoli).
+> **Prefer that I set it up for you?** The code is free. I can install it on your computer and build the first tour with you, from your floor plan. This part is paid. [Write to me on LinkedIn](https://www.linkedin.com/in/giorgiognoli).
 
 ## Who it is for
 

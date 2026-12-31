@@ -96,7 +96,7 @@ The rectangle goes from wall to wall, inside. `floor` is `wood`, `terrazzo` or `
 
 - `at` is the centre of the piece.
 - `size` is width and depth.
-- `rot` turns the piece clockwise. With 0 its back is at the top of the plan, with 90 on the right, 180 at the bottom, 270 on the left.
+- `rot` turns the piece clockwise. With 0 its back is at the top of the plan. 90 is the right, 180 the bottom, 270 the left.
 - `z` is the height from the floor, for pictures and things on a table.
 
 | Where | Types |
@@ -162,8 +162,8 @@ Before you share it, open it on a phone and walk into every room.
 
 ## What this code doesn't do
 
-It does not read the measurements from the picture. You can ask an AI assistant to write a first `plan.json` from the image, then check it against the plan with `plan.py` and the preview.
+It does not read the measurements from the picture. You can ask an AI assistant to write a first `plan.json` from the image. Then check it with `plan.py` and the preview.
 
 The clinic also has furniture that you don't find here: dental chairs, sterilisers, glass walls. It was drawn for that project.
 
-**Prefer that I do it with you?** I install everything and we build the first tour together, from your floor plan. This part is paid. [Write to me on LinkedIn](https://www.linkedin.com/in/giorgiognoli).
+**Prefer that I do it with you?** I install everything and build the first tour with you, from your floor plan. This part is paid. [Write to me on LinkedIn](https://www.linkedin.com/in/giorgiognoli).
