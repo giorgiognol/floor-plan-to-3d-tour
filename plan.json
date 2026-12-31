@@ -1,0 +1,77 @@
+{
+  "name": "One-bedroom flat",
+  "size": [8.4, 6.2],
+  "height": 2.7,
+  "sun": 250,
+  "walls": [
+    {"id": "north", "rect": [0, 0, 8.4, 0.2]},
+    {"id": "south", "rect": [0, 6.0, 8.4, 6.2]},
+    {"id": "west", "rect": [0, 0.2, 0.2, 6.0]},
+    {"id": "east", "rect": [8.2, 0.2, 8.4, 6.0]},
+    {"id": "middle", "rect": [4.8, 0.2, 4.9, 6.0]},
+    {"id": "bedroom", "rect": [4.9, 3.6, 8.2, 3.7]},
+    {"id": "bath", "rect": [6.2, 3.7, 6.3, 6.0]}
+  ],
+  "openings": [
+    {"id": "living-west", "wall": "west", "type": "window", "from": 0.9, "to": 3.1, "sill": 0.1, "head": 2.35},
+    {"id": "living-north", "wall": "north", "type": "window", "from": 1.5, "to": 3.1, "sill": 0.9, "head": 2.3},
+    {"id": "bedroom-east", "wall": "east", "type": "window", "from": 1.1, "to": 2.6, "sill": 0.9, "head": 2.3},
+    {"id": "bath-east", "wall": "east", "type": "window", "from": 4.6, "to": 5.2, "sill": 1.4, "head": 2.2},
+    {"id": "hall-gap", "wall": "middle", "type": "gap", "from": 4.2, "to": 5.4, "head": 2.3},
+    {"id": "front", "wall": "south", "type": "front", "from": 5.1, "to": 6.0, "head": 2.1},
+    {"id": "bedroom-door", "wall": "bedroom", "type": "door", "from": 5.1, "to": 5.9, "head": 2.1, "hinge": "from", "into": "bedroom"},
+    {"id": "bath-door", "wall": "bath", "type": "door", "from": 3.9, "to": 4.6, "head": 2.1, "hinge": "from", "into": "bath"}
+  ],
+  "rooms": [
+    {"id": "living", "name": "Living room and kitchen", "rect": [0.2, 0.2, 4.8, 6.0], "floor": "wood", "wall": "#e9e4da"},
+    {"id": "bedroom", "name": "Bedroom", "rect": [4.9, 0.2, 8.2, 3.6], "floor": "wood", "wall": "#d5d8c9"},
+    {"id": "hall", "name": "Hall", "rect": [4.9, 3.7, 6.2, 6.0], "floor": "wood", "wall": "#e9e4da"},
+    {"id": "bath", "name": "Bathroom", "rect": [6.3, 3.7, 8.2, 6.0], "floor": "terrazzo", "wall": "#e4e6de"}
+  ],
+  "furniture": [
+    {"type": "rug", "room": "living", "at": [3.0, 1.9], "rot": 90, "size": [2.6, 2.3]},
+    {"type": "sofa", "room": "living", "at": [4.27, 1.9], "rot": 90, "size": [2.2, 0.95]},
+    {"type": "coffee_table", "room": "living", "at": [2.95, 1.9], "rot": 90, "size": [1.1, 0.6]},
+    {"type": "sideboard", "room": "living", "at": [2.3, 0.45], "size": [1.6, 0.42], "height": 0.62},
+    {"type": "model", "model": "potted_plant_04", "room": "living", "at": [1.75, 0.45], "z": 0.62, "size": [0.25, 0.25]},
+    {"type": "model", "model": "ceramic_vase_02", "room": "living", "at": [2.85, 0.45], "z": 0.62, "size": [0.2, 0.2]},
+    {"type": "floor_lamp", "room": "living", "at": [4.5, 0.5], "size": [0.4, 0.4]},
+    {"type": "model", "model": "mid_century_lounge_chair", "room": "living", "at": [1.35, 3.2], "rot": 217, "size": [0.75, 0.75]},
+    {"type": "curtain", "room": "living", "at": [0.32, 0.68], "rot": 270, "size": [0.42, 0.1]},
+    {"type": "curtain", "room": "living", "at": [0.32, 3.34], "rot": 270, "size": [0.42, 0.1]},
+    {"type": "picture", "room": "living", "at": [4.785, 1.9], "rot": 90, "size": [1.0, 0.03], "height": 0.7, "z": 1.35, "print": 1},
+    {"type": "kitchen", "room": "living", "at": [1.7, 5.7], "rot": 180, "size": [3.0, 0.6]},
+    {"type": "table", "room": "living", "at": [3.2, 3.95], "size": [1.3, 0.8]},
+    {"type": "pendant", "room": "living", "at": [3.2, 3.95], "size": [0.5, 0.5]},
+    {"type": "chair", "room": "living", "at": [2.9, 3.4], "size": [0.46, 0.48]},
+    {"type": "chair", "room": "living", "at": [3.5, 3.4], "size": [0.46, 0.48]},
+    {"type": "chair", "room": "living", "at": [2.9, 4.5], "rot": 180, "size": [0.46, 0.48]},
+    {"type": "chair", "room": "living", "at": [3.5, 4.5], "rot": 180, "size": [0.46, 0.48]},
+    {"type": "model", "model": "wooden_bowl_01", "room": "living", "at": [3.2, 3.95], "z": 0.75, "size": [0.3, 0.3]},
+
+    {"type": "bed", "room": "bedroom", "at": [7.0, 1.27], "size": [1.7, 2.1]},
+    {"type": "side_table", "room": "bedroom", "at": [5.87, 0.45], "size": [0.42, 0.4]},
+    {"type": "side_table", "room": "bedroom", "at": [8.0, 0.45], "size": [0.3, 0.4]},
+    {"type": "table_lamp", "room": "bedroom", "at": [5.87, 0.42], "z": 0.5, "size": [0.25, 0.25]},
+    {"type": "wardrobe", "room": "bedroom", "at": [7.3, 3.31], "rot": 180, "size": [1.7, 0.55], "height": 2.25},
+    {"type": "picture", "room": "bedroom", "at": [7.0, 0.215], "size": [0.9, 0.03], "height": 0.6, "z": 1.6, "print": 2},
+
+    {"type": "wardrobe", "room": "hall", "at": [5.99, 5.4], "rot": 90, "size": [0.8, 0.38], "height": 2.0},
+    {"type": "ceiling_light", "room": "hall", "at": [5.5, 4.7], "size": [0.2, 0.2]},
+    {"type": "mirror", "room": "hall", "at": [4.915, 5.7], "rot": 270, "size": [0.4, 0.03], "height": 1.1, "z": 0.9},
+
+    {"type": "shower", "room": "bath", "at": [6.75, 5.55], "rot": 180, "size": [0.9, 0.9]},
+    {"type": "toilet", "room": "bath", "at": [7.75, 5.68], "rot": 180, "size": [0.38, 0.6]},
+    {"type": "basin", "room": "bath", "at": [7.95, 4.2], "rot": 90, "size": [0.75, 0.46]},
+    {"type": "mirror", "room": "bath", "at": [8.185, 4.2], "rot": 90, "size": [0.6, 0.03], "height": 0.8, "z": 1.1},
+    {"type": "ceiling_light", "room": "bath", "at": [7.2, 4.8], "size": [0.2, 0.2]}
+  ],
+  "views": [
+    {"name": "Living room", "room": "living", "at": [0.75, 4.35], "yaw": 48},
+    {"name": "Sofa", "room": "living", "at": [1.35, 1.25], "yaw": 100},
+    {"name": "Kitchen", "room": "living", "at": [4.45, 3.75], "yaw": 225},
+    {"name": "Bedroom", "room": "bedroom", "at": [5.2, 2.6], "yaw": 55},
+    {"name": "Hall", "room": "hall", "at": [5.45, 5.6], "yaw": -12},
+    {"name": "Bathroom", "room": "bath", "at": [6.75, 4.75], "yaw": 125}
+  ]
+}

@@ -1,0 +1,7 @@
+assets/
+build/
+node_modules/
+web/data/
+web/lib/
+__pycache__/
+.DS_Store

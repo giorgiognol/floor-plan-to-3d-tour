@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3D tour</title>
+<script type="importmap">{"imports":{"three":"./lib/three.module.js","three/addons/":"./lib/addons/"}}</script>
+<style>
+:root{color-scheme:light;--ink:#1c2733;--soft:#54606c;--paper:#fff;--accent:#0b62b8;--line:#d7dde3}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none}
+body{font:500 16px/1.4 system-ui,sans-serif;color:var(--ink);background:#f4f6f8;user-select:none;-webkit-user-select:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;outline:0}
+canvas:active{cursor:grabbing}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;height:48px;min-width:48px;padding:0 14px;border-radius:12px}
+button:hover{background:#eef4fa}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.panel{position:fixed;background:var(--paper);border-radius:12px;box-shadow:0 6px 24px rgb(20 30 40/.18);display:flex;align-items:center}
+#where{left:16px;bottom:16px;padding:12px 16px;font-weight:600}
+#tools{right:16px;top:16px}
+#views{right:16px;bottom:16px}
+#note{left:16px;top:16px;max-width:min(340px,calc(100vw - 110px));padding:10px 14px;font-size:14px;color:var(--soft)}
+#hint{left:50%;bottom:84px;translate:-50% 0;padding:10px 16px;font-size:14px;white-space:nowrap;transition:opacity .4s;pointer-events:none}
+#hint.off{opacity:0}
+#map{border:0;border-radius:16px;padding:16px;width:min(720px,calc(100vw - 24px));color:inherit;box-shadow:0 10px 40px rgb(20 30 40/.25)}
+#map::backdrop{background:rgb(244 246 248/.8)}
+#map header{display:flex;justify-content:space-between;align-items:center}
+#map h2{font-size:18px;margin:0}
+#map svg{display:block;width:100%;max-height:68vh;cursor:pointer}
+.wall{fill:var(--ink)}.glass{stroke:var(--accent);stroke-width:.05}.leaf{stroke:var(--soft);stroke-width:.03}.piece{fill:none;stroke:#a9b3bd;stroke-width:.02}
+.room{fill:transparent}.room:hover{fill:rgb(11 98 184/.1)}
+#map text{font-size:.26px;text-anchor:middle;pointer-events:none;fill:var(--ink)}
+#me{pointer-events:none}#me path{fill:rgb(11 98 184/.28)}#me circle{fill:var(--accent);stroke:#fff;stroke-width:.05}
+#loading{position:fixed;inset:0;background:#f4f6f8;display:grid;place-content:center;text-align:center;padding:24px;transition:opacity .5s,visibility .5s}
+#loading.off{opacity:0;visibility:hidden}
+[hidden]{display:none!important}
+@media(max-width:640px){#where{font-size:14px;padding:12px}#hint{white-space:normal;width:max-content;max-width:calc(100vw - 32px);text-align:center}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="scene" tabindex="0" aria-label="3D tour. Arrow keys or W A S D to walk, drag to look around."></canvas>
+<div id="note" class="panel" hidden>Preview without light and furniture models. Run ./build.sh for the finished tour.</div>
+<div id="where" class="panel" aria-live="polite"></div>
+<nav id="tools" class="panel"><button id="open-map">Plan</button><button id="full" aria-label="Full screen">Full screen</button></nav>
+<nav id="views" class="panel"><button id="prev" aria-label="Previous view">←</button><button id="next" aria-label="Next view">→</button></nav>
+<div id="hint" class="panel"></div>
+<dialog id="map" aria-label="Floor plan"><header><h2>Tap a room to walk there</h2><button id="close-map">Close</button></header><div id="drawing"></div></dialog>
+<div id="loading"><p id="progress">Opening the tour…</p></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "floor-plan-to-3d-tour",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "postinstall": "node scripts/copy-three.mjs",
+    "plan": "python3 scripts/plan.py",
+    "test": "python3 scripts/plan.py && python3 tests/test_plan.py && node --test tests/walk.test.mjs"
+  },
+  "dependencies": {
+    "@gltf-transform/cli": "^4.5.1",
+    "three": "^0.188.0"
+  }
+}
