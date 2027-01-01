@@ -144,6 +144,12 @@ def add(o, mat, charts="box", smooth=False, uv=True, grain=None):
     return o
 
 
+def smooth_below(mesh, degrees):
+    """Smooth shading, with a sharp edge wherever two faces meet at more than this angle."""
+    mesh.shade_smooth()
+    mesh.set_sharp_from_angle(angle=rad(degrees))
+
+
 def new_mesh(name, vertices, faces, tidy=False):
     me = bpy.data.meshes.new(name)
     me.from_pydata([tuple(v) for v in vertices], [], faces)
@@ -176,7 +182,7 @@ def box(name, x0, x1, y0, y1, z0, z1, mat, bevel=0.002, grain=None):
     bm.to_mesh(me)
     bm.free()
     if bevel:
-        me.shade_smooth_by_angle(angle=rad(50))
+        smooth_below(me, 50)
     o = bpy.data.objects.new(name, me)
     o.location = ((x0 + x1) / 2, -(y0 + y1) / 2, (z0 + z1) / 2)
     return add(o, mat, grain=grain)
@@ -196,7 +202,7 @@ def lathe(name, x, y, z, profile, mat, sides=32, stretch=1.0, rotation=(0, 0, 0)
     if profile[-1][0] > 1e-4:
         faces.append(tuple((len(profile) - 1) * sides + i for i in range(sides)))
     o = new_mesh(name, rings, faces)
-    o.data.shade_smooth_by_angle(angle=rad(smooth))
+    smooth_below(o.data, smooth)
     o.location, o.rotation_euler, o["sides"] = (x, -y, z), rotation, sides
     return add(o, mat, "rings")
 
@@ -339,7 +345,7 @@ def bed(p, w, d):
         pillow(x, -d / 2 + 0.3, 0.72, 0.7, 0.46, "sheets", 50, random.uniform(-4, 4))
         pillow(x, -d / 2 + 0.5, 0.73, 0.6, 0.4, "linen", 54, random.uniform(-4, 4))
     cushion("duvet", 0, d * 0.13 + 0.03, 0.4, w + 0.06, d * 0.68, 0.23, "sheets", r=0.07, bulge=0.015, wrinkles=0.03, cuts=28)
-    cushion("blanket", 0, d / 2 - 0.36, 0.38, w + 0.09, 0.5, 0.27, "rust", r=0.07, bulge=0.012, wrinkles=0.02, cuts=24)
+    cushion("blanket", 0, d / 2 - 0.36, 0.38, w + 0.09, 0.5, 0.29, "rust", r=0.07, bulge=0.015, wrinkles=0.012, cuts=24)  # clear of the wrinkles of the duvet
 
 
 def table(p, w, d, height=0.75):
@@ -536,7 +542,7 @@ def toilet(p, w, d):
     r, y = w / 2, d / 2 - w / 2 * 1.42
     lathe("bowl", 0, y, 0.1, [(0, 0), (r * 0.5, 0), (r * 0.72, 0.05), (r * 0.92, 0.16), (r * 0.98, 0.27), (r * 0.99, 0.3)], "ceramic", 40, 1.42)
     lathe("lid", 0, y, 0.4, [(0, 0), (r, 0), (r, 0.012), (r * 0.97, 0.03), (r * 0.8, 0.036), (0, 0.038)], "ceramic", 40, 1.42)
-    box("back", -r * 0.95, r * 0.95, -d / 2, y, 0.17, 0.4, "ceramic", bevel=0.02)
+    box("back", -r * 0.7, r * 0.7, -d / 2, y, 0.17, 0.4, "ceramic", bevel=0.02)
     box("plate", -0.11, 0.11, -d / 2, -d / 2 + 0.012, 0.95, 1.09, "white", bevel=0.004)
 
 

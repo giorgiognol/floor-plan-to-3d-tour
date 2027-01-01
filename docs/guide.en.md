@@ -115,7 +115,7 @@ The rectangle goes from wall to wall, inside. `floor` is `wood`, `terrazzo` or `
 {"name": "Bedroom", "room": "bedroom", "at": [5.2, 2.6], "yaw": 55}
 ```
 
-The arrows in the tour go from one view to the next. The visit starts from the first. `yaw` is where you look: 0 is the top of the plan, 90 the right.
+The arrows in the tour go from one view to the next. The visit starts from the first. `yaw` is where you look: 0 is the top of the plan, 90 the right. Add `"pitch": -10` to look down a little.
 
 ![The plan inside the tour](images/plan.jpg)
 
@@ -133,7 +133,7 @@ Then the final version:
 ./build.sh
 ```
 
-The two numbers are the samples (less noise) and the pixels of the light map (sharper shadows). A flat of a similar size took about 20 minutes on a Mac with the M6 chip, with 384 samples and 2048 pixels. Without a graphics card it takes much longer.
+The two numbers are the samples (less noise) and the pixels of the light map (sharper shadows). A flat of a similar size took about 20 minutes on a Mac with the M6 chip, with 384 samples and 2048 pixels. The sample flat took about 4 minutes on an NVIDIA A10 card with the normal settings. Without a graphics card it takes much longer.
 
 If the rooms are too dark or too bright, change the numbers in `exposure()` in `scripts/pack.py`. Then run only `python3 scripts/pack.py`.
 

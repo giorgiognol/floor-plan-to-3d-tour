@@ -69,9 +69,9 @@
   "views": [
     {"name": "Living room", "room": "living", "at": [0.75, 4.35], "yaw": 48},
     {"name": "Sofa", "room": "living", "at": [1.35, 1.25], "yaw": 100},
-    {"name": "Kitchen", "room": "living", "at": [4.45, 3.75], "yaw": 225},
+    {"name": "Kitchen", "room": "living", "at": [2.1, 3.2], "yaw": 188, "pitch": -10},
     {"name": "Bedroom", "room": "bedroom", "at": [5.2, 2.6], "yaw": 55},
     {"name": "Hall", "room": "hall", "at": [5.45, 5.6], "yaw": -12},
-    {"name": "Bathroom", "room": "bath", "at": [6.75, 4.75], "yaw": 125}
+    {"name": "Bathroom", "room": "bath", "at": [6.55, 4.3], "yaw": 112, "pitch": -14}
   ]
 }

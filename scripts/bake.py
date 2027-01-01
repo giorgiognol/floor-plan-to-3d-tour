@@ -406,5 +406,6 @@ for o in SCENE.objects:
     if o.type in ("MESH", "LIGHT"):
         o.hide_render = True
 SCENE.render.resolution_x, SCENE.render.resolution_y, SCENE.cycles.samples = 4096, 2048, 16
-np.save(os.path.join(OUT, "sky.npy"), render(SCENE, os.path.join(OUT, "sky.exr")).astype(np.float16))
+sky = np.minimum(render(SCENE, os.path.join(OUT, "sky.exr")), 65504)  # the sun is brighter than float16 can hold
+np.save(os.path.join(OUT, "sky.npy"), sky.astype(np.float16))
 print(f"bake ready in {time.time() - start:.0f} s")

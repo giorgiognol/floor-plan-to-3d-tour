@@ -115,7 +115,7 @@ Il rettangolo va da muro a muro, all'interno. `floor` può essere `wood` (legno)
 {"name": "Camera", "room": "bedroom", "at": [5.2, 2.6], "yaw": 55}
 ```
 
-Nel tour le frecce passano da una vista alla successiva. La visita parte dalla prima. `yaw` è la direzione dello sguardo: 0 è l'alto della pianta, 90 la destra.
+Nel tour le frecce passano da una vista alla successiva. La visita parte dalla prima. `yaw` è la direzione dello sguardo: 0 è l'alto della pianta, 90 la destra. Con `"pitch": -10` lo sguardo scende un po'.
 
 ![La pianta dentro il tour](images/plan.jpg)
 
@@ -133,7 +133,7 @@ Poi la versione finale:
 ./build.sh
 ```
 
-I due numeri sono i campioni (meno rumore) e i pixel della mappa di luce (ombre più nitide). Un appartamento di dimensioni simili ha richiesto circa 20 minuti su un Mac con chip M6, con 384 campioni e 2048 pixel. Senza scheda grafica ci vuole molto di più.
+I due numeri sono i campioni (meno rumore) e i pixel della mappa di luce (ombre più nitide). Un appartamento di dimensioni simili ha richiesto circa 20 minuti su un Mac con chip M6, con 384 campioni e 2048 pixel. L'appartamento di esempio ha richiesto circa 4 minuti su una scheda NVIDIA A10 con le impostazioni normali. Senza scheda grafica ci vuole molto di più.
 
 Se le stanze sono troppo scure o troppo chiare, cambia i numeri in `exposure()` dentro `scripts/pack.py`. Poi rilancia solo `python3 scripts/pack.py`.
 

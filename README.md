@@ -46,6 +46,11 @@ pip install -r requirements.txt
 
 The script downloads the materials from Poly Haven the first time. On Windows, run it from Git Bash or WSL.
 
+This is the sample flat in the browser, straight out of `./build.sh`. The light took about 4 minutes on an NVIDIA A10 card:
+
+<p align="center"><img src="docs/images/flat-living.jpg" width="49%" alt="Living room of the sample flat, with sunlight on the rug."> <img src="docs/images/flat-bedroom.jpg" width="49%" alt="Bedroom of the sample flat."></p>
+<p align="center"><img src="docs/images/flat-kitchen.jpg" width="49%" alt="Kitchen of the sample flat."> <img src="docs/images/flat-bathroom.jpg" width="49%" alt="Bathroom of the sample flat."></p>
+
 ## Use your own floor plan
 
 Everything is in [`plan.json`](plan.json): walls, doors, windows, rooms, furniture and views, in metres. `python3 scripts/plan.py` checks it and tells you in words what to fix, even a room that nobody can walk into:
