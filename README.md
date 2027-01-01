@@ -1,4 +1,6 @@
-<p align="center"><img src="docs/images/clinic-waiting-room.jpg" width="100%" alt="Waiting room of a dental clinic, built in 3D from its floor plan."></p>
+**English** · [Italiano](README.it.md)
+
+<p align="center"><img src="docs/images/tour.en.webp" width="100%" alt="Video: the floor plan of a dental clinic becomes a 3D tour of the waiting room, the corridor and a treatment room."></p>
 
 # Floor Plan to 3D Tour
 
@@ -6,7 +8,7 @@
 
 You write the measurements in one file. Blender builds the rooms and works out the light. You get a folder that works on any website, phone included.
 
-**[Walk through a real example](https://giorgiognoli.com/dental-clinic-3d-tour/)**: a dental clinic with 13 rooms, built from its floor plan.
+**[Walk through a real example](https://giorgiognoli.com/dental-clinic-3d-tour/)**: a dental clinic with 13 rooms, built from its floor plan. There is also a [one-minute video](https://youtu.be/LQ9DUL8bzHM).
 
 **Guide: [English](docs/guide.en.md) · [Italiano](docs/guide.it.md)**
 
@@ -16,6 +18,7 @@ You write the measurements in one file. Blender builds the rooms and works out t
 
 - **Architects and engineers:** the client walks through the project before the works start.
 - **Interior designers:** change a wall colour or move a sofa, then build it again.
+- **Builders:** show the finished flat while the site is still open.
 - **Estate agencies:** show an empty flat with furniture in it.
 
 ## See it in five minutes
